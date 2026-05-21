@@ -4,3 +4,8 @@ node_modules/
 *.log
 .codex/
 .codex-switcher/
+auth.json
+.env
+.env.*
+tmp/
+temp/

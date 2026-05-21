@@ -2,9 +2,13 @@
   "name": "codex-account-switcher",
   "displayName": "Codex Account Switcher",
   "description": "Troque rapidamente entre múltiplas contas do Codex usando SecretStorage do VS Code para proteger contas inativas.",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "publisher": "local",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rabrunos/vscode-codex-switch"
+  },
   "license": "UNLICENSED",
   "engines": {
     "vscode": "^1.85.0"
@@ -18,12 +22,16 @@
     "auth",
     "switcher"
   ],
+  "scripts": {
+    "vscode:prepublish": "node --check src/extension.js",
+    "package": "vsce package",
+    "check": "node --check src/extension.js"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.2"
+  },
   "activationEvents": [
-    "onView:codexAccountSwitcher.accounts",
-    "onCommand:codexAccountSwitcher.quickSwitch",
-    "onCommand:codexAccountSwitcher.addAccount",
-    "onCommand:codexAccountSwitcher.importActiveAuth",
-    "onCommand:codexAccountSwitcher.clearActiveAuth"
+    "onStartupFinished"
   ],
   "main": "./src/extension.js",
   "contributes": {
@@ -78,7 +86,7 @@
       },
       {
         "command": "codexAccountSwitcher.refresh",
-        "title": "Codex Account Switcher: Atualizar",
+        "title": "Codex Account Switcher: Atualizar Lista",
         "icon": "$(refresh)"
       },
       {
@@ -100,6 +108,16 @@
         "command": "codexAccountSwitcher.clearActiveAuth",
         "title": "Codex Account Switcher: Remover Auth Ativo",
         "icon": "$(lock)"
+      },
+      {
+        "command": "codexAccountSwitcher.updateLimits",
+        "title": "Codex Account Switcher: Atualizar Limites de Todas as Contas",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "codexAccountSwitcher.securityCheck",
+        "title": "Codex Account Switcher: Verificar Segurança",
+        "icon": "$(shield)"
       }
     ],
     "menus": {
@@ -115,9 +133,19 @@
           "group": "navigation@2"
         },
         {
-          "command": "codexAccountSwitcher.refresh",
+          "command": "codexAccountSwitcher.updateLimits",
           "when": "view == codexAccountSwitcher.accounts",
           "group": "navigation@3"
+        },
+        {
+          "command": "codexAccountSwitcher.securityCheck",
+          "when": "view == codexAccountSwitcher.accounts",
+          "group": "navigation@4"
+        },
+        {
+          "command": "codexAccountSwitcher.refresh",
+          "when": "view == codexAccountSwitcher.accounts",
+          "group": "navigation@5"
         }
       ],
       "commandPalette": [
@@ -138,6 +166,12 @@
         },
         {
           "command": "codexAccountSwitcher.clearActiveAuth"
+        },
+        {
+          "command": "codexAccountSwitcher.updateLimits"
+        },
+        {
+          "command": "codexAccountSwitcher.securityCheck"
         }
       ]
     }
