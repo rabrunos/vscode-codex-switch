@@ -1,0 +1,145 @@
+{
+  "name": "codex-account-switcher",
+  "displayName": "Codex Account Switcher",
+  "description": "Troque rapidamente entre múltiplas contas do Codex usando SecretStorage do VS Code para proteger contas inativas.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "codex",
+    "accounts",
+    "auth",
+    "switcher"
+  ],
+  "activationEvents": [
+    "onView:codexAccountSwitcher.accounts",
+    "onCommand:codexAccountSwitcher.quickSwitch",
+    "onCommand:codexAccountSwitcher.addAccount",
+    "onCommand:codexAccountSwitcher.importActiveAuth",
+    "onCommand:codexAccountSwitcher.clearActiveAuth"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Codex Account Switcher",
+      "properties": {
+        "codexAccountSwitcher.codexHome": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Pasta ativa do Codex. Vazio usa `~/.codex`."
+        },
+        "codexAccountSwitcher.switcherHome": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Pasta onde os metadados das contas serão salvos. Vazio usa `~/.codex-switcher`. Tokens ficam no SecretStorage do VS Code, não nesta pasta."
+        },
+        "codexAccountSwitcher.codexCommand": {
+          "type": "string",
+          "default": "codex",
+          "description": "Comando usado no terminal integrado para executar o login do Codex."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codexAccountSwitcher",
+          "title": "Codex Accounts",
+          "icon": "resources/account-switch.svg"
+        }
+      ]
+    },
+    "views": {
+      "codexAccountSwitcher": [
+        {
+          "type": "webview",
+          "id": "codexAccountSwitcher.accounts",
+          "name": "Codex Accounts"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codexAccountSwitcher.addAccount",
+        "title": "Codex Account Switcher: Adicionar Conta",
+        "icon": "$(add)"
+      },
+      {
+        "command": "codexAccountSwitcher.importActiveAuth",
+        "title": "Codex Account Switcher: Importar Auth Ativo",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "codexAccountSwitcher.refresh",
+        "title": "Codex Account Switcher: Atualizar",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codexAccountSwitcher.quickSwitch",
+        "title": "Codex Account Switcher: Troca Rápida",
+        "icon": "$(account)"
+      },
+      {
+        "command": "codexAccountSwitcher.openSwitcherFolder",
+        "title": "Codex Account Switcher: Abrir Pasta Gerenciada",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "codexAccountSwitcher.openCodexFolder",
+        "title": "Codex Account Switcher: Abrir Pasta Ativa do Codex",
+        "icon": "$(folder-active)"
+      },
+      {
+        "command": "codexAccountSwitcher.clearActiveAuth",
+        "title": "Codex Account Switcher: Remover Auth Ativo",
+        "icon": "$(lock)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codexAccountSwitcher.addAccount",
+          "when": "view == codexAccountSwitcher.accounts",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codexAccountSwitcher.importActiveAuth",
+          "when": "view == codexAccountSwitcher.accounts",
+          "group": "navigation@2"
+        },
+        {
+          "command": "codexAccountSwitcher.refresh",
+          "when": "view == codexAccountSwitcher.accounts",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codexAccountSwitcher.addAccount"
+        },
+        {
+          "command": "codexAccountSwitcher.importActiveAuth"
+        },
+        {
+          "command": "codexAccountSwitcher.quickSwitch"
+        },
+        {
+          "command": "codexAccountSwitcher.openSwitcherFolder"
+        },
+        {
+          "command": "codexAccountSwitcher.openCodexFolder"
+        },
+        {
+          "command": "codexAccountSwitcher.clearActiveAuth"
+        }
+      ]
+    }
+  }
+}
